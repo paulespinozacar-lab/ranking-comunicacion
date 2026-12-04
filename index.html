@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEMUESTRA LO QUE APRENDIZTE: RESPONDE LAS SIGUIENTES PREGUNTAS Y GANAS EL RETO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at 15% 15%, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #6366f1; top: -60px; left: -60px; }
+    .orb-2 { width: 380px; height: 380px; background: #06b6d4; bottom: -80px; right: -80px; animation-delay: -5s; }
+    .orb-3 { width: 240px; height: 240px; background: #ec4899; top: 45%; left: 55%; animation-delay: -9s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.12); }
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.42s ease-in-out;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 0.6s infinite;
+    }
+
+    .btn-3d {
+      transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    @keyframes slideUpToast {
+      0% { opacity: 0; transform: translate(-50%, 20px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: slideUpToast 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-indigo-500 selection:text-white">
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 border border-cyan-400/60 text-cyan-200 font-semibold text-sm shadow-2xl flex items-center gap-2 toast-anim">
+    <span id="toast-icon">✅</span>
+    <span id="toast-text">Mensaje copiado</span>
+  </div>
+
+  <!-- MODAL DE VIDEO SENA -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-3xl w-full p-5 sm:p-6 animate-pop border border-cyan-500/40">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg">🎬</span>
+          <div>
+            <h3 class="font-display font-extrabold text-white text-base sm:text-lg">Video de Clase: Tipos de Comunicación (SENA)</h3>
+            <p class="text-xs text-slate-400">Observa con atención antes de iniciar el reto curricular</p>
+          </div>
+        </div>
+        <button onclick="closeVideoModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-600/30 border border-slate-700 hover:border-rose-400 text-slate-300 hover:text-white transition cursor-pointer" title="Cerrar video">
+          ✕
+        </button>
+      </div>
+
+      <div class="relative w-full overflow-hidden rounded-2xl bg-black border border-slate-700 shadow-inner" style="padding-top: 56.25%;">
+        <iframe
+          id="youtube-iframe"
+          class="absolute top-0 left-0 w-full h-full"
+          src=""
+          title="Tipos de comunicación - SENA"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <a
+          href="https://www.youtube.com/watch?v=HEFAvzcIzM8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-cyan-300 hover:text-cyan-200 underline font-semibold flex items-center gap-1.5"
+        >
+          <span>🔗 Abrir directamente en YouTube (si estás en móvil con restricciones)</span>
+        </a>
+        <button
+          onclick="closeVideoModal()"
+          class="btn-3d w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display font-bold text-sm cursor-pointer"
+        >
+          Listo, volver al reto →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-5 sm:py-8 flex flex-col min-h-screen">
+
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6 glass-card rounded-2xl px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-cyan-200 to-emerald-300 block leading-tight">
+            DEMUESTRA LO QUE APRENDIZTE
+          </span>
+          <p class="text-[11px] sm:text-xs text-slate-400 font-medium">UBE • Currículo Nacional del Ecuador & Video SENA</p>
+        </div>
+      </div>
+
+      <div id="hud-stats" class="hidden flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-900/80 border border-slate-700/80 px-3 py-1.5 rounded-xl">
+          <span class="text-amber-400 text-sm">⚡</span>
+          <span class="text-xs text-slate-400 hidden sm:inline">Racha:</span>
+          <span id="hud-streak" class="font-display font-bold text-amber-300 text-sm">0</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-900/80 border border-indigo-500/40 px-3.5 py-1.5 rounded-xl">
+          <span class="text-cyan-400 text-sm">🏆</span>
+          <span id="hud-score" class="font-display font-extrabold text-white text-sm sm:text-base">0 pts</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openLeaderboardModal()" title="Ver Ranking en Vivo" class="p-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-300 transition text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>🏆</span>
+          <span class="hidden md:inline">Ranking</span>
+        </button>
+        <button onclick="openVideoModal()" title="Ver Video de Clase (SENA)" class="p-2.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 transition text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>🎬</span>
+          <span class="hidden md:inline">Video</span>
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" title="Activar/Silenciar sonido" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition cursor-pointer">
+          <svg id="icon-sound-on" class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+        <button id="btn-home" onclick="confirmReset()" title="Volver al inicio" class="hidden p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition text-xs font-semibold cursor-pointer">
+          Inicio
+        </button>
+      </div>
+    </header>
+
+    <main id="app-container" class="flex-1 flex flex-col justify-center"></main>
+
+    <footer class="mt-6 text-center text-xs text-slate-500">
+      DEMUESTRA LO QUE APRENDIZTE • Universidad Bolivariana del Ecuador (UBE) • Enfoque Comunicativo & Video SENA
+    </footer>
+  </div>
+
+  <!-- MODAL DE RANKING EN TIEMPO REAL -->
+  <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-6 animate-pop border border-amber-400/40">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl">🏆</span>
+          <div>
+            <h3 class="font-display font-black text-white text-lg sm:text-xl">Tabla de Posiciones en Tiempo Real</h3>
+            <p id="live-sync-status" class="text-xs text-emerald-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>API Local del Servidor • Celulares y PC</span>
+            </p>
+          </div>
+        </div>
+        <button onclick="closeLeaderboardModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-600/30 text-slate-300 hover:text-white transition cursor-pointer">✕</button>
+      </div>
+
+      <div id="modal-leaderboard-content" class="max-h-80 overflow-y-auto pr-1 space-y-2"></div>
+
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeLeaderboardModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm cursor-pointer transition">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+0. CLIENTE DE API LOCAL (/api/ranking) PARA CELULARES Y COMPUTADORAS
+       ========================================================================= */
+    const API_ENDPOINT = "/api/ranking";
+    let liveLeaderboard = [];
+    let lastSavedEntryId = null;
+    let pollTimer = null;
+
+    function sortScores(entries) {
+      return [...entries].sort((a, b) => {
+        if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+        if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
+        return (a.durationSeconds || 9999) - (b.durationSeconds || 9999);
+      });
+    }
+
+    async function fetchLiveRanking() {
+      try {
+        const res = await fetch(API_ENDPOINT, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && Array.isArray(data.scores)) {
+          liveLeaderboard = sortScores(data.scores);
+          renderLiveLeaderboardWidgets();
+        }
+      } catch (err) {
+        console.warn("No se pudo consultar /api/ranking:", err);
+      }
+    }
+
+    async function saveScoreToLeaderboard(entryData) {
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entryData)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data && data.entry && data.entry.id) {
+          lastSavedEntryId = data.entry.id;
+        }
+        if (data && Array.isArray(data.scores)) {
+          liveLeaderboard = sortScores(data.scores);
+          renderLiveLeaderboardWidgets();
+        } else {
+          await fetchLiveRanking();
+        }
+      } catch (err) {
+        console.error("Error guardando puntaje en /api/ranking:", err);
+        showToast("No se pudo guardar en la API del servidor.", "⚠️");
+      }
+    }
+
+    function startLivePolling() {
+      fetchLiveRanking();
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(fetchLiveRanking, 3000);
+    }
+
+    function buildLeaderboardHTML(limit = 25) {
+      if (!liveLeaderboard || liveLeaderboard.length === 0) {
+        return `
+          <div class="text-center py-6 px-4 bg-slate-950/60 rounded-2xl border border-slate-800">
+            <p class="text-slate-300 font-semibold text-sm mb-1">Aún no hay participantes en el ranking.</p>
+            <p class="text-xs text-slate-400">Cuando un estudiante termine desde su celular o PC, aparecerá aquí al instante.</p>
+          </div>
+        `;
+      }
+
+      return liveLeaderboard.slice(0, limit).map((item, idx) => {
+        const rank = idx + 1;
+        let medal = `<span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-display font-extrabold text-xs flex items-center justify-center">#${rank}</span>`;
+        let rowHighlight = "bg-slate-900/75 border-slate-800";
+
+        if (rank === 1) {
+          medal = `<span class="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-300 text-base flex items-center justify-center">🥇</span>`;
+          rowHighlight = "bg-gradient-to-r from-amber-500/15 to-slate-900/80 border-amber-400/50";
+        } else if (rank === 2) {
+          medal = `<span class="w-7 h-7 rounded-lg bg-slate-300/20 border border-slate-300/40 text-slate-200 text-base flex items-center justify-center">🥈</span>`;
+          rowHighlight = "bg-slate-900/85 border-slate-600/60";
+        } else if (rank === 3) {
+          medal = `<span class="w-7 h-7 rounded-lg bg-orange-500/20 border border-orange-400/40 text-orange-300 text-base flex items-center justify-center">🥉</span>`;
+          rowHighlight = "bg-slate-900/85 border-orange-500/40";
+        }
+
+        const isMe = (lastSavedEntryId && item.id === lastSavedEntryId) ||
+                     (state.playerName && item.name && item.name.toLowerCase() === state.playerName.toLowerCase() && item.score === state.score);
+
+        if (isMe) {
+          rowHighlight += " ring-2 ring-cyan-400";
+        }
+
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${rowHighlight} transition">
+            <div class="flex items-center gap-3 min-w-0">
+              ${medal}
+              <div class="min-w-0 text-left">
+                <div class="font-bold text-white text-sm truncate flex items-center gap-1.5">
+                  <span>${escapeHTML(item.name || "Estudiante")}</span>
+                  ${isMe ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-extrabold uppercase">Tú</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  ${item.correct || 0}/${item.total || 16} aciertos (${item.accuracy || 0}%) • ⏱️ ${item.durationSeconds || 0}s
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-display font-black text-cyan-300 text-sm sm:text-base">${item.score || 0} pts</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLiveLeaderboardWidgets() {
+      const modalContainer = document.getElementById('modal-leaderboard-content');
+      if (modalContainer) {
+        modalContainer.innerHTML = buildLeaderboardHTML(30);
+      }
+      const victoryContainer = document.getElementById('victory-leaderboard-list');
+      if (victoryContainer) {
+        victoryContainer.innerHTML = buildLeaderboardHTML(25);
+      }
+      const countBadge = document.getElementById('live-players-count');
+      if (countBadge) {
+        countBadge.textContent = `${liveLeaderboard.length} participante${liveLeaderboard.length === 1 ? '' : 's'}`;
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openLeaderboardModal() {
+      sfx.click();
+      fetchLiveRanking();
+      renderLiveLeaderboardWidgets();
+      document.getElementById('leaderboard-modal').classList.remove('hidden');
+    }
+
+    function closeLeaderboardModal() {
+      sfx.click();
+      document.getElementById('leaderboard-modal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+1. AUDIO Y UTILIDADES
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+    const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/HEFAvzcIzM8?rel=0";
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) {
+        initAudio();
+        playTone(520, 'sine', 0.1, 0.12);
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, vol = 0.15, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(600, 'triangle', 0.08, 0.1),
+      correct: () => {
+        playTone(523.25, 'sine', 0.14, 0.18, 0);
+        playTone(659.25, 'sine', 0.14, 0.18, 0.1);
+        playTone(783.99, 'sine', 0.25, 0.2, 0.2);
+      },
+      wrong: () => {
+        playTone(240, 'sawtooth', 0.18, 0.14, 0);
+        playTone(185, 'sawtooth', 0.28, 0.14, 0.15);
+      },
+      tick: () => playTone(880, 'sine', 0.05, 0.06),
+      timeout: () => {
+        playTone(300, 'square', 0.15, 0.12, 0);
+        playTone(220, 'square', 0.3, 0.12, 0.15);
+      },
+      victory: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, 'triangle', 0.25, 0.18, i * 0.11);
+        });
+      }
+    };
+
+    let toastTimeout = null;
+    function showToast(text, icon = "✅") {
+      const toast = document.getElementById('toast-msg');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function copyTextFallback(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage, "📋");
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente. Selecciónalo manualmente.", "⚠️");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function openVideoModal() {
+      sfx.click();
+      document.getElementById('youtube-iframe').src = YOUTUBE_EMBED_URL;
+      document.getElementById('video-modal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      sfx.click();
+      document.getElementById('youtube-iframe').src = "";
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+2. BANCO DE DATOS EDUCATIVOS
+       ========================================================================= */
+    const ACTIVITIES = [
+      {
+        id: 1,
+        code: "MISIÓN 01",
+        title: "Video y Enfoque Curricular",
+        subtitle: "Análisis del Video SENA y Currículo Nacional",
+        type: "multiple_choice",
+        icon: "🎯",
+        color: "from-indigo-500 to-blue-600",
+        timePerQuestion: 28,
+        description: "Responde sobre los tipos de comunicación del video SENA y el enfoque comunicativo del Currículo Nacional del Ecuador.",
+        questions: [
+          {
+            prompt: "Según el video 'Tipos de comunicación' (SENA), ¿cuáles son los tres tipos principales de comunicación presentados?",
+            options: [
+              "Verbal u oral, Escrita y Corporal",
+              "Telefónica, Radial y Televisiva",
+              "Intrapersonal, Masiva y Organizacional",
+              "Formales, Informales y Técnicas"
+            ],
+            correctIndex: 0,
+            correctLabel: "Verbal u oral, Escrita y Corporal",
+            explanation: "En el video institucional del SENA se destacan tres tipos principales: 1) Verbal u oral, 2) Escrita y 3) Corporal."
+          },
+          {
+            prompt: "En el video se explica que en la comunicación verbal u oral el emisor debe cuidar elementos clave como el tono y volumen de la voz, la dicción, la vocalización y la emotividad. ¿Qué métodos o ejemplos menciona para este tipo?",
+            options: [
+              "Carteles, afiches, folletos y volantes",
+              "Entrevistas, debates, exposiciones y conferencias",
+              "La forma de caminar, vestirse y moverse",
+              "Emojis, stickers e infografías digitales"
+            ],
+            correctIndex: 1,
+            correctLabel: "Entrevistas, debates, exposiciones y conferencias",
+            explanation: "El video señala que la comunicación verbal oral se emplea mediante entrevistas, debates, exposiciones, conferencias, entre otros."
+          },
+          {
+            prompt: "De acuerdo con la presentación de la UBE y UNEMI (2021), ¿qué prioriza el Enfoque Comunicativo del Currículo Nacional del Ecuador?",
+            options: [
+              "La memorización mecánica de reglas gramaticales aisladas",
+              "El 'saber hacer con la lengua' en situaciones reales y efectivas de la vida diaria",
+              "Únicamente la lectura silenciosa de textos clásicos",
+              "La copia caligráfica sin intención comunicativa"
+            ],
+            correctIndex: 1,
+            correctLabel: "El 'saber hacer con la lengua' en situaciones reales y efectivas de la vida diaria",
+            explanation: "El Currículo Nacional del Ecuador prioriza el 'saber hacer con la lengua' sobre la simple memorización teórica, promoviendo la resolución de problemas, el debate y la construcción de acuerdos (UNEMI, 2021)."
+          },
+          {
+            prompt: "Según el video SENA, ¿qué características forman parte de la comunicación corporal (por medio del cuerpo)?",
+            options: [
+              "La ortografía, los signos de puntuación y el margen",
+              "El contacto visual, los gestos y ademanes, la postura, caminar, vestirse y moverse",
+              "El diseño de folletos, cartillas y volantes",
+              "El uso exclusivo de bibliotecas virtuales"
+            ],
+            correctIndex: 1,
+            correctLabel: "El contacto visual, los gestos y ademanes, la postura, caminar, vestirse y moverse",
+            explanation: "En la sección 3 (Corporal) del video se enfatiza que transmitimos mensajes con emotividad, contacto visual, gestos, ademanes, postura, forma de caminar, vestirse y moverse."
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "MISIÓN 02",
+        title: "Clasificador Relámpago",
+        subtitle: "Categorización de Recursos y Formatos",
+        type: "classify",
+        icon: "⚡",
+        color: "from-cyan-500 to-teal-600",
+        timePerQuestion: 24,
+        description: "Clasifica cada ejemplo del video SENA y del Currículo Ecuatoriano en su categoría comunicativa exacta.",
+        categories: [
+          "Verbal / Oral",
+          "Escrita",
+          "Corporal / No Verbal",
+          "Visual / Digital (TIC)"
+        ],
+        items: [
+          {
+            example: "Elaborar carteles, afiches, folletos, volantes, cartas o cartillas con mensajes ordenados, estructurados y claros.",
+            correctCategory: "Escrita",
+            explanation: "En el video SENA (sección Escrita) se mencionan explícitamente los carteles, afiches, folletos, volantes y cartas o cartillas como métodos de comunicación escrita."
+          },
+          {
+            example: "Mantener contacto visual con el público, cuidar la postura y acompañar el discurso con gestos y ademanes expresivos.",
+            correctCategory: "Corporal / No Verbal",
+            explanation: "Tanto el video (Corporal) como el currículo ecuatoriano (No Verbal) ubican los gestos, postura, mirada y expresión corporal en esta categoría."
+          },
+          {
+            example: "Crear infografías, presentaciones multimedia, videos educativos y textos digitales colaborativos en entornos virtuales.",
+            correctCategory: "Visual / Digital (TIC)",
+            explanation: "En el Currículo Ecuatoriano (Bloques Lectura, Escritura y Literatura), el uso transversal de TIC y lenguajes complementarios incluye infografías, videos educativos y textos digitales."
+          },
+          {
+            example: "Participar en tertulias, debates o exposiciones orales respetando los turnos de palabra, la dicción y el registro lingüístico.",
+            correctCategory: "Verbal / Oral",
+            explanation: "Combina las convenciones del diálogo del Bloque Comunicación Oral (turno de palabra, registro) con la dicción y vocalización del video."
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "MISIÓN 03",
+        title: "Verdadero o Falso",
+        subtitle: "Fundamentos Pedagógicos y Curriculares",
+        type: "true_false",
+        icon: "🔬",
+        color: "from-fuchsia-500 to-purple-600",
+        timePerQuestion: 24,
+        description: "Evalúa si cada afirmación basada en la presentación UBE y el video SENA es Verdadera o Falsa.",
+        statements: [
+          {
+            statement: "«Dominar los tipos de comunicación en el rol docente ecuatoriano permite garantizar la inclusión respetando la diversidad lingüística y cultural del país.»",
+            isTrue: true,
+            correctLabel: "VERDADERO",
+            explanation: "Verdadero. La presentación destaca tres pilares del rol docente: garantizar la inclusión lingüística/cultural, mejorar la mediación didáctica y formar estudiantes críticos frente a los medios digitales."
+          },
+          {
+            statement: "«Según el video SENA, los mensajes escritos no necesitan orden ni estructura; basta con escribir ideas sueltas para que cualquier lector las comprenda.»",
+            isTrue: false,
+            correctLabel: "FALSO",
+            explanation: "Falso. El video señala textualmente que los escritos 'deben estar ordenados, estructurados, claros, concisos y coherentes para que se entiendan'."
+          },
+          {
+            statement: "«En el enfoque comunicativo del Currículo Nacional, el estudiante desarrolla la habilidad práctica de seleccionar y combinar recursos verbales, no verbales, escritos y digitales según el contexto.»",
+            isTrue: true,
+            correctLabel: "VERDADERO",
+            explanation: "Verdadero. Tal como indica la diapositiva de destrezas y habilidades (UNEMI, 2021), el alumno integra distintos recursos comunicativos para interactuar con eficacia."
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "MISIÓN 04",
+        title: "Constructor Conceptual",
+        subtitle: "Completa el Enunciado Técnico",
+        type: "fill_blank",
+        icon: "🧩",
+        color: "from-amber-500 to-orange-600",
+        timePerQuestion: 26,
+        description: "Selecciona el término exacto que completa cada definición clave de la presentación y del video.",
+        challenges: [
+          {
+            before: "En el Bloque de Comunicación Oral del currículo ecuatoriano, el estudiante adapta su vocabulario a situaciones formales o informales manejando adecuadamente el",
+            after: ".",
+            options: ["registro lingüístico", "volante impreso", "contacto visual", "código numérico"],
+            correctOption: "registro lingüístico",
+            explanation: "El registro lingüístico permite adecuar la expresión oral según el grado de formalidad y el propósito comunicativo de cada interacción social."
+          },
+          {
+            before: "En la comunicación oral, elementos vocales como la entonación, el ritmo, el volumen y las pausas se denominan elementos",
+            after: ".",
+            options: ["paralingüísticos", "paratextuales", "tipográficos", "ortográficos"],
+            correctOption: "paralingüísticos",
+            explanation: "La tabla curricular diferencia los elementos no verbales corporales (gestos, postura, mirada) de los paralingüísticos (entonación, ritmo, volumen y pausas)."
+          },
+          {
+            before: "En el video SENA se indica que al hablar en público el emisor debe cuidar la pronunciación clara de las palabras, es decir, su vocalización y",
+            after: ".",
+            options: ["dicción", "coherencia gráfica", "vestimenta", "bibliografía"],
+            correctOption: "dicción",
+            explanation: "El video enumera en la comunicación verbal u oral: el tono y volumen de la voz, la dicción, la vocalización y la emotividad."
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "MISIÓN 05",
+        title: "Análisis de Aula y Campaña",
+        subtitle: "Reflexión Práctica: Un Mensaje, Cuatro Formatos",
+        type: "case_study",
+        icon: "🕵️",
+        color: "from-emerald-500 to-teal-600",
+        timePerQuestion: 30,
+        description: "Resuelve las preguntas de reflexión del video/clase y analiza la actividad práctica 'Un mensaje, cuatro formatos'.",
+        scenarioContext: "AULA EN ACCIÓN: En clase trabajamos una campaña sobre el respeto en el aula usando 4 formatos: 1) Oral (aviso hablado con buena entonación), 2) No verbal (gestos y postura sin hablar), 3) Escrita (afiche persuasivo) y 4) Visual/Digital (sticker o ícono).",
+        steps: [
+          {
+            stepTitle: "Pregunta de Reflexión 1 (Del Video y la Clase)",
+            prompt: "En el video vimos que al hablar influyen el tono, el volumen y los gestos. ¿Por qué combinar bien la voz y el cuerpo cambia la forma en que nos entienden en una exposición?",
+            options: [
+              "Porque el tono y los gestos refuerzan la intención emocional, mantienen la atención y evitan mensajes contradictorios o monótonos",
+              "Porque permite hablar sin preparar el contenido académico de la exposición",
+              "Porque reemplaza por completo la necesidad de utilizar palabras claras",
+              "Porque solo sirve para decorar la presentación sin aportar significado"
+            ],
+            correctIndex: 0,
+            correctLabel: "Porque el tono y los gestos refuerzan la intención emocional, mantienen la atención y evitan mensajes contradictorios o monótonos",
+            explanation: "La coherencia entre lo verbal, lo paralingüístico (voz) y lo corporal (gestos/mirada) aporta credibilidad, claridad expresiva y conexión con la audiencia."
+          },
+          {
+            stepTitle: "Pregunta de Reflexión 2 (Comunicación Escrita en el Aula)",
+            prompt: "Si un cartel o mensaje escrito en el aula es desordenado, incoherente o confuso, ¿qué ocurre con el lector y cómo lo evitamos en clase?",
+            options: [
+              "El lector pierde el interés o malinterpreta el mensaje; lo evitamos aplicando planificación, redacción coherente, revisión y orden visual",
+              "El lector comprende más rápido; lo evitamos escribiendo sin signos de puntuación",
+              "No afecta en nada si el cartel tiene muchos colores brillantes",
+              "Se soluciona leyendo el cartel en voz alta muy rápido"
+            ],
+            correctIndex: 0,
+            correctLabel: "El lector pierde el interés o malinterpreta el mensaje; lo evitamos aplicando planificación, redacción coherente, revisión y orden visual",
+            explanation: "Como señala el bloque de Escritura del Currículo Nacional y el video SENA, todo texto escrito requiere planificación, estructura ordenada, coherencia y revisión."
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+3. ESTADO GLOBAL DEL JUEGO
+       ========================================================================= */
+    const state = {
+      playerName: "",
+      startTimeMs: 0,
+      currentActivityIdx: 0,
+      currentStepIdx: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      answered: false,
+      timerInterval: null,
+      timeLeft: 0,
+      maxTime: 25,
+      activityResults: ACTIVITIES.map(a => ({
+        id: a.id,
+        title: a.title,
+        icon: a.icon,
+        correct: 0,
+        total: a.questions ? a.questions.length : (a.items ? a.items.length : (a.statements ? a.statements.length : (a.challenges ? a.challenges.length : a.steps.length)))
+      }))
+    };
+
+    const appContainer = document.getElementById('app-container');
+
+    /* =========================================================================
+4. PANTALLA DE BIENVENIDA
+       ========================================================================= */
+    function renderWelcome() {
+      stopTimer();
+      document.getElementById('hud-stats').classList.add('hidden');
+      document.getElementById('btn-home').classList.add('hidden');
+
+      appContainer.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 sm:p-9 animate-pop text-center max-w-2xl mx-auto w-full">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
+            <span>🇪🇨 Currículo Nacional del Ecuador</span>
+            <span>•</span>
+            <span>🎬 Video SENA</span>
+            <span>•</span>
+            <span>🏆 Ranking en Vivo</span>
+          </div>
+
+          <h1 class="font-display font-black text-2xl sm:text-4xl tracking-tight text-white mb-3 leading-tight uppercase">
+            DEMUESTRA LO QUE APRENDIZTE: <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400">RESPONDE LAS SIGUIENTES PREGUNTAS Y GANAS EL RETO</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed">
+            Pon a prueba lo aprendido en clase y en el video sobre <strong>Tipos de Comunicación y Enfoque Comunicativo</strong> a través de <strong>5 misiones interactivas</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+            <button
+              type="button"
+              onclick="openVideoModal()"
+              class="btn-3d inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 font-display font-bold text-xs sm:text-sm cursor-pointer transition"
+            >
+              <span class="text-lg">🎬</span>
+              <span>Ver Video de Clase (SENA)</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openLeaderboardModal()"
+              class="btn-3d inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-display font-bold text-xs sm:text-sm cursor-pointer transition"
+            >
+              <span class="text-lg">🏆</span>
+              <span>Ver Ranking en Vivo (<span id="live-players-count">${liveLeaderboard.length} participante${liveLeaderboard.length === 1 ? '' : 's'}</span>)</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-7 text-left sm:text-center">
+            ${ACTIVITIES.map(act => `
+              <div class="bg-slate-900/75 border border-slate-700/70 rounded-2xl p-3 flex sm:flex-col items-center gap-3 sm:gap-1.5">
+                <span class="text-2xl">${act.icon}</span>
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">${act.code}</div>
+                  <div class="text-xs font-bold text-slate-200 leading-snug">${act.title}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <form onsubmit="handleStartSubmit(event)" class="max-w-md mx-auto">
+            <div class="mb-5 text-left">
+              <label for="player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                Ingresa tu nombre completo *
+              </label>
+              <input
+                id="player-name"
+                type="text"
+                required
+                maxlength="40"
+                value="${escapeHTML(state.playerName)}"
+                placeholder="Ej. María Fernanda López"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 font-semibold text-base focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn-3d w-full px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 hover:from-indigo-400 hover:to-emerald-400 text-slate-950 font-display font-black text-base sm:text-lg tracking-wide shadow-xl cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span>🚀 ¡Comenzar las 5 Misiones!</span>
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleStartSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('player-name');
+      const nameVal = nameInput ? nameInput.value.trim() : "";
+
+      if (!nameVal) {
+        showToast("Por favor ingresa tu nombre completo.", "⚠️");
+        return;
+      }
+
+      sfx.click();
+      initAudio();
+      state.playerName = nameVal;
+      state.startTimeMs = Date.now();
+      state.currentActivityIdx = 0;
+      state.currentStepIdx = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.activityResults.forEach(r => r.correct = 0);
+
+      updateHUD();
+      document.getElementById('hud-stats').classList.remove('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+
+      renderActivityIntro();
+    }
+
+    function confirmReset() {
+      sfx.click();
+      renderWelcome();
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = `${state.score} pts`;
+      document.getElementById('hud-streak').textContent = state.streak;
+    }
+
+    /* =========================================================================
+5. PANTALLA DE INTRODUCCIÓN A CADA MISIÓN
+       ========================================================================= */
+    function renderActivityIntro() {
+      stopTimer();
+      const act = ACTIVITIES[state.currentActivityIdx];
+      const totalItems = state.activityResults[state.currentActivityIdx].total;
+
+      appContainer.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 sm:p-10 animate-pop text-center max-w-xl mx-auto">
+          <div class="flex items-center justify-center gap-2 mb-6">
+            ${ACTIVITIES.map((a, idx) => `
+              <div class="h-2 rounded-full transition-all ${idx === state.currentActivityIdx ? 'w-10 bg-cyan-400' : (idx < state.currentActivityIdx ? 'w-5 bg-emerald-500' : 'w-5 bg-slate-700')}"></div>
+            `).join('')}
+          </div>
+
+          <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-br ${act.color} flex items-center justify-center text-4xl shadow-lg">
+            ${act.icon}
+          </div>
+
+          <span class="inline-block px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-cyan-300 text-xs font-extrabold tracking-widest uppercase mb-2">
+            ${act.code} DE 05
+          </span>
+
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-white mb-1">
+            ${act.title}
+          </h2>
+          <p class="text-indigo-300 font-semibold text-sm mb-4">${act.subtitle}</p>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 bg-slate-900/60 p-4 rounded-2xl border border-slate-800">
+            ${act.description}
+          </p>
+
+          <div class="flex items-center justify-center gap-4 text-xs text-slate-400 mb-7">
+            <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">📋 ${totalItems} preguntas</span>
+            <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">⏱️ ${act.timePerQuestion}s por pregunta</span>
+          </div>
+
+          <button
+            onclick="startCurrentActivity()"
+            class="btn-3d w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r ${act.color} text-white font-display font-bold text-base sm:text-lg shadow-lg cursor-pointer"
+          >
+            Iniciar ${act.code} →
+          </button>
+        </div>
+      `;
+    }
+
+    function startCurrentActivity() {
+      sfx.click();
+      state.currentStepIdx = 0;
+      renderQuestion();
+    }
+
+    /* =========================================================================
+6. TEMPORIZADOR
+       ========================================================================= */
+    function startTimer(seconds) {
+      stopTimer();
+      state.maxTime = seconds;
+      state.timeLeft = seconds;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft -= 0.1;
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          updateTimerUI();
+          stopTimer();
+          handleTimeOut();
+        } else {
+          if (state.timeLeft <= 5 && Math.abs(state.timeLeft - Math.round(state.timeLeft)) < 0.06) {
+            sfx.tick();
+          }
+          updateTimerUI();
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const bar = document.getElementById('timer-bar');
+      const text = document.getElementById('timer-text');
+      const badge = document.getElementById('timer-badge');
+      if (!bar || !text) return;
+
+      const pct = Math.max(0, (state.timeLeft / state.maxTime) * 100);
+      bar.style.width = `${pct}%`;
+      text.textContent = `${Math.ceil(state.timeLeft)}s`;
+
+      if (pct > 50) {
+        bar.className = "h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-100";
+        badge.classList.remove('timer-urgent', 'border-rose-500', 'text-rose-300');
+      } else if (pct > 25) {
+        bar.className = "h-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-100";
+        badge.classList.remove('timer-urgent', 'border-rose-500', 'text-rose-300');
+      } else {
+        bar.className = "h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-100";
+        badge.classList.add('timer-urgent', 'border-rose-500', 'text-rose-300');
+      }
+    }
+
+    /* =========================================================================
+7. RENDERIZADO DE PREGUNTAS
+       ========================================================================= */
+    function renderQuestion() {
+      state.answered = false;
+      const act = ACTIVITIES[state.currentActivityIdx];
+      const total = state.activityResults[state.currentActivityIdx].total;
+      const step = state.currentStepIdx;
+
+      let activityBodyHTML = "";
+
+      if (act.type === "multiple_choice") {
+        const q = act.questions[step];
+        activityBodyHTML = `
+          <div class="bg-slate-900/75 border border-slate-700/80 rounded-2xl p-4 sm:p-5 mb-5">
+            <p class="text-base sm:text-lg font-semibold text-white leading-relaxed">${q.prompt}</p>
+          </div>
+          <div class="grid grid-cols-1 gap-3" id="options-container">
+            ${q.options.map((opt, i) => `
+              <button
+                onclick="submitMultipleChoice(${i})"
+                data-idx="${i}"
+                class="option-btn btn-3d text-left w-full p-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-slate-100 font-medium text-sm sm:text-base flex items-center gap-3.5 cursor-pointer"
+              >
+                <span class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-display font-bold flex items-center justify-center shrink-0">
+                  ${String.fromCharCode(65 + i)}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (act.type === "classify") {
+        const item = act.items[step];
+        activityBodyHTML = `
+          <div class="text-center mb-5">
+            <span class="text-xs uppercase tracking-wider font-bold text-cyan-400">Clasifica este recurso o formato en su categoría exacta:</span>
+            <div class="mt-2 bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-cyan-500/40 rounded-2xl p-5 shadow-inner">
+              <p class="text-base sm:text-lg font-bold text-white leading-relaxed">“${item.example}”</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="options-container">
+            ${act.categories.map(cat => `
+              <button
+                onclick="submitClassify('${cat.replace(/'/g, "\\'")}')"
+                data-cat="${cat}"
+                class="option-btn btn-3d p-4 rounded-2xl bg-slate-800/90 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-400/60 text-slate-100 font-bold text-sm sm:text-base flex items-center gap-3 cursor-pointer text-left"
+              >
+                <span class="w-3 h-3 rounded-full bg-cyan-400 shrink-0"></span>
+                <span>${cat}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (act.type === "true_false") {
+        const st = act.statements[step];
+        activityBodyHTML = `
+          <div class="bg-slate-900/80 border border-fuchsia-500/30 rounded-2xl p-5 sm:p-6 mb-6 text-center">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-fuchsia-300 mb-2">¿Verdadero o Falso?</span>
+            <p class="text-base sm:text-xl font-bold text-white leading-relaxed">${st.statement}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="options-container">
+            <button
+              onclick="submitTrueFalse(true)"
+              data-val="true"
+              class="option-btn btn-3d p-5 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/35 border-2 border-emerald-500/50 text-emerald-200 font-display font-extrabold text-lg sm:text-xl flex items-center justify-center gap-3 cursor-pointer"
+            >
+              <span class="text-2xl">✅</span> VERDADERO
+            </button>
+            <button
+              onclick="submitTrueFalse(false)"
+              data-val="false"
+              class="option-btn btn-3d p-5 rounded-2xl bg-rose-600/20 hover:bg-rose-600/35 border-2 border-rose-500/50 text-rose-200 font-display font-extrabold text-lg sm:text-xl flex items-center justify-center gap-3 cursor-pointer"
+            >
+              <span class="text-2xl">❌</span> FALSO
+            </button>
+          </div>
+        `;
+      } else if (act.type === "fill_blank") {
+        const ch = act.challenges[step];
+        activityBodyHTML = `
+          <div class="bg-slate-900/80 border border-amber-500/30 rounded-2xl p-5 sm:p-6 mb-6">
+            <p class="text-base sm:text-lg font-medium text-slate-100 leading-loose">
+              ${ch.before}
+              <span id="blank-slot" class="inline-block min-w-[150px] px-3 py-0.5 mx-1 rounded-lg bg-amber-500/20 border-b-2 border-dashed border-amber-400 text-amber-300 font-bold text-center">
+                [ ? ]
+              </span>
+              ${ch.after}
+            </p>
+          </div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3 text-center">Selecciona el término exacto:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="options-container">
+            ${ch.options.map(opt => `
+              <button
+                onclick="submitFillBlank('${opt.replace(/'/g, "\\'")}')"
+                data-opt="${opt}"
+                class="option-btn btn-3d p-3.5 rounded-2xl bg-slate-800/90 hover:bg-amber-950/50 border border-slate-700 hover:border-amber-400 text-amber-200 font-bold text-sm sm:text-base text-center cursor-pointer"
+              >
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (act.type === "case_study") {
+        const stp = act.steps[step];
+        activityBodyHTML = `
+          <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3.5 sm:p-4 mb-4 text-xs sm:text-sm text-emerald-100 leading-relaxed">
+            <strong>📋 Contexto de Aula:</strong> ${act.scenarioContext.replace("AULA EN ACCIÓN: ", "")}
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 sm:p-5 mb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-400 block mb-1">${stp.stepTitle}</span>
+            <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${stp.prompt}</p>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5" id="options-container">
+            ${stp.options.map((opt, i) => `
+              <button
+                onclick="submitCaseStudy(${i})"
+                data-idx="${i}"
+                class="option-btn btn-3d text-left w-full p-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-medium text-sm flex items-center gap-3 cursor-pointer"
+              >
+                <span class="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-300 font-bold text-xs flex items-center justify-center shrink-0">
+                  ${i + 1}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      appContainer.innerHTML = `
+        <div id="question-card" class="glass-card rounded-3xl p-5 sm:p-8 animate-pop max-w-3xl mx-auto w-full">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${act.icon}</span>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">${act.code}: ${act.title}</span>
+                <div class="text-xs text-slate-400 font-semibold">Pregunta ${step + 1} de ${total} • ${escapeHTML(state.playerName)}</div>
+              </div>
+            </div>
+
+            <div id="timer-badge" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-display font-extrabold text-sm sm:text-base">
+              <span>⏱️</span>
+              <span id="timer-text">${act.timePerQuestion}s</span>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden mb-6 border border-slate-800">
+            <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-full"></div>
+          </div>
+
+          ${activityBodyHTML}
+
+          <div id="feedback-box" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 animate-pop"></div>
+        </div>
+      `;
+
+      startTimer(act.timePerQuestion);
+    }
+
+    /* =========================================================================
+8. EVALUACIÓN Y RETROALIMENTACIÓN
+       ========================================================================= */
+    function submitMultipleChoice(selectedIndex) {
+      if (state.answered) return;
+      const q = ACTIVITIES[state.currentActivityIdx].questions[state.currentStepIdx];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      highlightButtons(btn => {
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (idx === q.correctIndex) return 'correct';
+        if (idx === selectedIndex && !isCorrect) return 'wrong';
+        return 'dim';
+      });
+
+      finalizeAnswer(isCorrect, q.correctLabel, q.explanation, false);
+    }
+
+    function submitClassify(selectedCategory) {
+      if (state.answered) return;
+      const item = ACTIVITIES[state.currentActivityIdx].items[state.currentStepIdx];
+      const isCorrect = selectedCategory === item.correctCategory;
+
+      highlightButtons(btn => {
+        const cat = btn.dataset.cat;
+        if (cat === item.correctCategory) return 'correct';
+        if (cat === selectedCategory && !isCorrect) return 'wrong';
+        return 'dim';
+      });
+
+      finalizeAnswer(isCorrect, item.correctCategory, item.explanation, false);
+    }
+
+    function submitTrueFalse(selectedBool) {
+      if (state.answered) return;
+      const st = ACTIVITIES[state.currentActivityIdx].statements[state.currentStepIdx];
+      const isCorrect = selectedBool === st.isTrue;
+
+      highlightButtons(btn => {
+        const val = btn.dataset.val === 'true';
+        if (val === st.isTrue) return 'correct';
+        if (val === selectedBool && !isCorrect) return 'wrong';
+        return 'dim';
+      });
+
+      finalizeAnswer(isCorrect, st.correctLabel, st.explanation, false);
+    }
+
+    function submitFillBlank(selectedOpt) {
+      if (state.answered) return;
+      const ch = ACTIVITIES[state.currentActivityIdx].challenges[state.currentStepIdx];
+      const isCorrect = selectedOpt === ch.correctOption;
+
+      const slot = document.getElementById('blank-slot');
+      if (slot) {
+        slot.textContent = ch.correctOption;
+        slot.className = "inline-block px-3 py-0.5 mx-1 rounded-lg bg-emerald-500/25 border border-emerald-400 text-emerald-300 font-extrabold";
+      }
+
+      highlightButtons(btn => {
+        const opt = btn.dataset.opt;
+        if (opt === ch.correctOption) return 'correct';
+        if (opt === selectedOpt && !isCorrect) return 'wrong';
+        return 'dim';
+      });
+
+      finalizeAnswer(isCorrect, ch.correctOption, ch.explanation, false);
+    }
+
+    function submitCaseStudy(selectedIndex) {
+      if (state.answered) return;
+      const stp = ACTIVITIES[state.currentActivityIdx].steps[state.currentStepIdx];
+      const isCorrect = selectedIndex === stp.correctIndex;
+
+      highlightButtons(btn => {
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (idx === stp.correctIndex) return 'correct';
+        if (idx === selectedIndex && !isCorrect) return 'wrong';
+        return 'dim';
+      });
+
+      finalizeAnswer(isCorrect, stp.correctLabel, stp.explanation, false);
+    }
+
+    function handleTimeOut() {
+      if (state.answered) return;
+      const act = ACTIVITIES[state.currentActivityIdx];
+      const step = state.currentStepIdx;
+      let correctLabel = "";
+      let explanation = "";
+
+      if (act.type === "multiple_choice") {
+        const q = act.questions[step];
+        correctLabel = q.correctLabel;
+        explanation = q.explanation;
+        highlightButtons(btn => parseInt(btn.dataset.idx, 10) === q.correctIndex ? 'correct' : 'dim');
+      } else if (act.type === "classify") {
+        const item = act.items[step];
+        correctLabel = item.correctCategory;
+        explanation = item.explanation;
+        highlightButtons(btn => btn.dataset.cat === item.correctCategory ? 'correct' : 'dim');
+      } else if (act.type === "true_false") {
+        const st = act.statements[step];
+        correctLabel = st.correctLabel;
+        explanation = st.explanation;
+        highlightButtons(btn => (btn.dataset.val === 'true') === st.isTrue ? 'correct' : 'dim');
+      } else if (act.type === "fill_blank") {
+        const ch = act.challenges[step];
+        correctLabel = ch.correctOption;
+        explanation = ch.explanation;
+        const slot = document.getElementById('blank-slot');
+        if (slot) {
+          slot.textContent = ch.correctOption;
+          slot.className = "inline-block px-3 py-0.5 mx-1 rounded-lg bg-emerald-500/25 border border-emerald-400 text-emerald-300 font-extrabold";
+        }
+        highlightButtons(btn => btn.dataset.opt === ch.correctOption ? 'correct' : 'dim');
+      } else if (act.type === "case_study") {
+        const stp = act.steps[step];
+        correctLabel = stp.correctLabel;
+        explanation = stp.explanation;
+        highlightButtons(btn => parseInt(btn.dataset.idx, 10) === stp.correctIndex ? 'correct' : 'dim');
+      }
+
+      finalizeAnswer(false, correctLabel, explanation, true);
+    }
+
+    function highlightButtons(classifierFn) {
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-slate-700/90', 'hover:bg-cyan-950/60', 'hover:bg-amber-950/50', 'cursor-pointer');
+        const status = classifierFn(btn);
+        if (status === 'correct') {
+          btn.className = "w-full p-4 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-100 font-bold text-sm sm:text-base flex items-center gap-3 shadow-lg";
+        } else if (status === 'wrong') {
+          btn.className = "w-full p-4 rounded-2xl bg-rose-500/25 border-2 border-rose-500 text-rose-200 font-semibold text-sm sm:text-base flex items-center gap-3 opacity-90";
+        } else {
+          btn.classList.add('opacity-45');
+        }
+      });
+    }
+
+    function finalizeAnswer(isCorrect, correctLabel, explanation, isTimeout) {
+      state.answered = true;
+      stopTimer();
+
+      let earnedPoints = 0;
+      if (isCorrect) {
+        sfx.correct();
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const speedBonus = Math.round((state.timeLeft / state.maxTime) * 50);
+        const streakBonus = Math.min(state.streak * 10, 50);
+        earnedPoints = 100 + speedBonus + streakBonus;
+        state.score += earnedPoints;
+        state.activityResults[state.currentActivityIdx].correct += 1;
+      } else {
+        isTimeout ? sfx.timeout() : sfx.wrong();
+        state.streak = 0;
+        const card = document.getElementById('question-card');
+        if (card) card.classList.add('animate-shake');
+      }
+
+      updateHUD();
+
+      const feedbackBox = document.getElementById('feedback-box');
+      const isLastStepInAct = state.currentStepIdx + 1 >= state.activityResults[state.currentActivityIdx].total;
+      const isLastActivity = state.currentActivityIdx + 1 >= ACTIVITIES.length;
+
+      let nextBtnText = "Siguiente Pregunta →";
+      if (isLastStepInAct && !isLastActivity) nextBtnText = "Ir a Siguiente Misión 🚀";
+      if (isLastStepInAct && isLastActivity) nextBtnText = "Ver Reporte Final 🏆";
+
+      const headerTitle = isTimeout
+        ? "⏱️ ¡Tiempo agotado!"
+        : (isCorrect ? `🎉 ¡Correcto! (+${earnedPoints} pts)` : "❌ Respuesta Incorrecta");
+
+      const boxStyle = isCorrect
+        ? "bg-emerald-950/75 border-emerald-400/70 text-emerald-100"
+        : "bg-rose-950/75 border-rose-400/70 text-rose-100";
+
+      feedbackBox.className = `mt-6 rounded-2xl p-4 sm:p-5 border-2 animate-pop ${boxStyle}`;
+      feedbackBox.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+          <h3 class="font-display font-extrabold text-base sm:text-lg">${headerTitle}</h3>
+          ${isCorrect && state.streak > 1 ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold">🔥 Racha x${state.streak}</span>` : ''}
+        </div>
+
+        <div class="bg-slate-950/60 rounded-xl p-3 mb-3 border border-white/10">
+          <span class="text-xs uppercase tracking-wider font-bold text-emerald-400 block mb-0.5">✔️ Respuesta Correcta:</span>
+          <p class="font-bold text-white text-sm sm:text-base">${correctLabel}</p>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+          <strong>💡 Explicación:</strong> ${explanation}
+        </p>
+
+        <div class="flex justify-end">
+          <button
+            onclick="nextStep()"
+            class="btn-3d w-full sm:w-auto px-6 py-3 rounded-xl bg-white text-slate-950 hover:bg-cyan-100 font-display font-extrabold text-sm sm:text-base cursor-pointer shadow-md"
+          >
+            ${nextBtnText}
+          </button>
+        </div>
+      `;
+      feedbackBox.classList.remove('hidden');
+    }
+
+    function nextStep() {
+      sfx.click();
+      const totalInAct = state.activityResults[state.currentActivityIdx].total;
+      if (state.currentStepIdx + 1 < totalInAct) {
+        state.currentStepIdx += 1;
+        renderQuestion();
+      } else if (state.currentActivityIdx + 1 < ACTIVITIES.length) {
+        state.currentActivityIdx += 1;
+        renderActivityIntro();
+      } else {
+        renderVictoryScreen();
+      }
+    }
+
+    /* =========================================================================
+9. PANTALLA FINAL DE RESULTADOS
+       ========================================================================= */
+    async function renderVictoryScreen() {
+      stopTimer();
+      sfx.victory();
+      launchConfetti();
+
+      const totalCorrect = state.activityResults.reduce((acc, r) => acc + r.correct, 0);
+      const totalQuestions = state.activityResults.reduce((acc, r) => acc + r.total, 0);
+      const accuracy = Math.round((totalCorrect / totalQuestions) * 100);
+      const durationSeconds = Math.max(1, Math.round((Date.now() - state.startTimeMs) / 1000));
+
+      await saveScoreToLeaderboard({
+        name: state.playerName,
+        score: state.score,
+        correct: totalCorrect,
+        total: totalQuestions,
+        accuracy: accuracy,
+        maxStreak: state.maxStreak,
+        durationSeconds: durationSeconds
+      });
+
+      let badgeTitle = "Aprendiz Comunicativo";
+      let badgeIcon = "📘";
+      let badgeDesc = "Buen intento. Repasa los conceptos del video SENA y el Currículo Nacional para alcanzar el dominio total.";
+
+      if (accuracy >= 85) {
+        badgeTitle = "Estratega Comunicativo Sobresaliente";
+        badgeIcon = "👑";
+        badgeDesc = "¡Excelente dominio! Aplicas con precisión el enfoque comunicativo del Currículo Nacional del Ecuador y los recursos del video.";
+      } else if (accuracy >= 60) {
+        badgeTitle = "Analista Comunicativo Destacado";
+        badgeIcon = "🎖️";
+        badgeDesc = "¡Muy buen trabajo! Comprendes los principales tipos de comunicación y su aplicación práctica en el aula.";
+      }
+
+      appContainer.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 sm:p-9 animate-pop max-w-2xl mx-auto w-full text-center">
+          <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br from-amber-400 via-emerald-500 to-cyan-500 flex items-center justify-center text-4xl shadow-xl">
+            ${badgeIcon}
+          </div>
+
+          <div class="inline-block px-3.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-cyan-300 text-xs font-bold mb-1">
+            👤 ${escapeHTML(state.playerName)} • ⏱️ ${durationSeconds}s
+          </div>
+
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-white mt-1 mb-2">${badgeTitle}</h2>
+          <p class="text-slate-300 text-xs sm:text-sm max-w-lg mx-auto mb-6">${badgeDesc}</p>
+
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-900/80 border border-indigo-500/30 rounded-2xl p-3.5">
+              <div class="text-xs text-slate-400 font-semibold">Puntaje Total</div>
+              <div class="font-display font-black text-xl sm:text-2xl text-cyan-300">${state.score}</div>
+            </div>
+            <div class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-3.5">
+              <div class="text-xs text-slate-400 font-semibold">Logro</div>
+              <div class="font-display font-black text-xl sm:text-2xl text-emerald-400">${accuracy}%</div>
+              <div class="text-[11px] text-slate-400">${totalCorrect}/${totalQuestions} aciertos</div>
+            </div>
+            <div class="bg-slate-900/80 border border-amber-500/30 rounded-2xl p-3.5">
+              <div class="text-xs text-slate-400 font-semibold">Mejor Racha</div>
+              <div class="font-display font-black text-xl sm:text-2xl text-amber-400">🔥 ${state.maxStreak}</div>
+            </div>
+          </div>
+
+          <div class="text-left bg-slate-950/70 border border-amber-400/40 rounded-2xl p-4 mb-6 shadow-inner">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🏆</span>
+                <h3 class="font-display font-extrabold text-sm sm:text-base text-amber-300">Ranking en Tiempo Real (Quién tiene más puntaje)</h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                EN VIVO
+              </span>
+            </div>
+            <div id="victory-leaderboard-list" class="max-h-64 overflow-y-auto pr-1 space-y-2">
+              ${buildLeaderboardHTML(25)}
+            </div>
+          </div>
+
+          <div class="text-left bg-slate-900/70 border border-slate-800 rounded-2xl p-4 mb-6">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Tu Desglose por Misión</h3>
+            <div class="space-y-2.5">
+              ${state.activityResults.map(res => {
+                const pct = Math.round((res.correct / res.total) * 100);
+                return `
+                  <div class="flex items-center justify-between gap-3 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 font-semibold text-slate-200">
+                      <span>${res.icon}</span>
+                      <span>${res.title}</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-20 sm:w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width: ${pct}%"></div>
+                      </div>
+                      <span class="font-bold text-cyan-300 w-10 text-right">${res.correct}/${res.total}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onclick="copyStudentResult()"
+              class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-display font-black text-sm sm:text-base shadow-lg cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>📋 Copiar Resultado para Enviar al Docente</span>
+            </button>
+          </div>
+
+          <div class="mt-4">
+            <button
+              onclick="renderWelcome()"
+              class="text-xs text-slate-400 hover:text-white underline font-semibold cursor-pointer"
+            >
+              🔄 Volver al inicio / Nuevo intento
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyStudentResult() {
+      sfx.click();
+      const totalCorrect = state.activityResults.reduce((acc, r) => acc + r.correct, 0);
+      const totalQuestions = state.activityResults.reduce((acc, r) => acc + r.total, 0);
+      const accuracy = Math.round((totalCorrect / totalQuestions) * 100);
+      const now = new Date().toLocaleString('es-EC', { dateStyle: 'short', timeStyle: 'short' });
+
+      const breakdown = state.activityResults
+        .map(r => `• ${r.title}: ${r.correct}/${r.total}`)
+        .join('\n');
+
+      const reportText =
+`🏆 *RESULTADO - DEMUESTRA LO QUE APRENDIZTE*
+👤 *Estudiante:* ${state.playerName}
+⭐ *Puntaje Total:* ${state.score} pts
+🎯 *Aciertos:* ${totalCorrect}/${totalQuestions} (${accuracy}%)
+🔥 *Mejor Racha:* ${state.maxStreak}
+
+📊 *Desglose por Misión:*
+${breakdown}
+
+🕒 *Fecha:* ${now}`;
+
+      copyTextFallback(reportText, "¡Resultado copiado! Pégalo en WhatsApp o en el chat de tu docente.");
+    }
+
+    /* =========================================================================
+10. CONFETI E INICIALIZACIÓN
+       ========================================================================= */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6'];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 110,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 10,
+        tiltAngle: 0,
+        tiltAngleIncrement: Math.random() * 0.07 + 0.04
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+          p.tiltAngle += p.tiltAngleIncrement;
+          p.y += (Math.cos(p.d) + 3 + p.r / 2) * 0.85;
+          p.x += Math.sin(p.tiltAngle) * 1.5;
+          p.tilt = Math.sin(p.tiltAngle) * 12;
+
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 3, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 5);
+          ctx.stroke();
+
+          if (p.y > canvas.height && frame < 140) {
+            particles[idx].y = -10;
+            particles[idx].x = Math.random() * canvas.width;
+          }
+        });
+
+        frame++;
+        if (frame < 190) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      draw();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    window.onload = function () {
+      startLivePolling();
+      renderWelcome();
+    };
+  </script>
+</body>
+</html>
